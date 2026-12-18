@@ -1,7 +1,7 @@
 # SoftAP 5G
 
-OPPO Find X9 Pro などで、テザリング（ホットスポット）を 5GHz で使うためのツールです。
-A tool to keep the Wi-Fi hotspot on 5GHz on the OPPO Find X9 Pro and similar devices.
+OPPOスマホで、テザリングを 5GHz で使うためのツールです。
+A tool to keep the Wi-Fi hotspot on 5GHz on the OPPO devices.
 
 ## 何をするアプリか / What it does
 
