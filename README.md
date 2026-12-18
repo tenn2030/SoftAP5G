@@ -54,3 +54,5 @@ MIT License（[LICENSE](LICENSE) 参照）
 ## 作者 / Author
 
 tenn（X: [@tenn_zip](https://x.com/tenn_zip) / GitHub: [@tenn2030](https://github.com/tenn2030)）
+
+Created with Muse
