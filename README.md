@@ -20,7 +20,7 @@ OPPO の ColorOS には地域ゲートがあり、日本の SIM を挿してい�
 ## 動作環境 / Requirements
 
 - root 必須（KernelSU + TempRoot で動作確認）
-- 動作確認：OPPO Find X9 Pro (CPH2791) / ColorOS 17.1
+- 動作確認済：OPPO Find X9 Pro (CPH2791) / ColorOS 17.1
 - 再起動後の自動復帰には、OS 設定でこのアプリの「自動起動」許可とバッテリー最適化の除外を推奨
 
 ## 注意 / Notes
