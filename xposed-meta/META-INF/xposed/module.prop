@@ -1,0 +1,7 @@
+name=SoftAP 5G
+description=Forces OplusSoftapP2pBandControl.isSoftapInOnly2GRegion() to false so the hotspot can use 5GHz. Also includes the keeper-loop control app.
+version=4.4
+versionCode=17
+minApiVersion=102
+targetApiVersion=102
+staticScope=true
