@@ -3,6 +3,20 @@
 OPPOスマホで、テザリングを 5GHz で使うためのツールです。
 A tool to keep the Wi-Fi hotspot on 5GHz on the OPPO devices.
 
+## 使い方 / How to use
+- パーソナルホットスポットをオンにする前にLoopをStartして、クイック設定またはアプリ内のDirect Hotspotにてオンにします。
+
+## 動作確認済み端末 / Supported devices
+
+- Find X9 Pro CPH2791 ColorOS17.0.1.201 TempRoot
+- OnePlus 12 CPH2581 ColorOS17.0.0.100 TempRoot
+  
+## 注意 / Notes
+
+- 6GHz は Find X9 Pro ではフレームワーク上は起動するものの実際には電波が出ないことを確認済みです（実験的機能）
+- OnePlus 12にてこのアプリを起動していると設定からHotspotがオンにできないようです。
+- root を使うアプリです。自己責任でどうぞ
+
 ## 何をするアプリか / What it does
 
 OPPO の ColorOS には地域ゲートがあり、日本の SIM を挿していると
@@ -19,18 +33,13 @@ OPPO の ColorOS には地域ゲートがあり、日本の SIM を挿してい�
 
 ## 動作環境 / Requirements
 
-- root 必須（KernelSU + TempRoot で動作確認）
-- 動作確認済：OPPO Find X9 Pro (CPH2791) / ColorOS 17.1
+- root required（TempRoot可）
 - 再起動後の自動復帰には、OS 設定でこのアプリの「自動起動」許可とバッテリー最適化の除外を推奨
-
-## 注意 / Notes
-
-- 6GHz は Find X9 Pro ではフレームワーク上は起動するものの実際には電波が出ないことを確認済みです（実験的機能）
-- root を使うアプリです。自己責任でどうぞ
 
 ## ビルド / Build
 
-Gradle は使わず、ECJ + d8 + aapt2 のシェルスクリプトでビルドします（Linux / macOS / WSL）。
+Gradle は使わず、EC
+J + d8 + aapt2 のシェルスクリプトでビルドします（Linux / macOS / WSL）。
 
 必要なもの：
 
@@ -53,6 +62,4 @@ MIT License（[LICENSE](LICENSE) 参照）
 
 ## 作者 / Author
 
-tenn（X: [@tenn_zip](https://x.com/tenn_zip) / GitHub: [@tenn2030](https://github.com/tenn2030)）
-
-Created with Muse
+tenn（X: [@tenn_zip](https://x.com/tenn_zip)
