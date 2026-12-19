@@ -20,6 +20,45 @@ import android.os.Build;
  */
 public class BootReceiver extends BroadcastReceiver {
     static final String ACTION_START = "dev.muse.softap5gloop.START_KEEPER";
+    private static final long WATCHDOG_MS = 10 * 60 * 1000L;
+
+    /**
+     * Arms a repeating exact alarm that revives the keeper if ColorOS
+     * killed it in the background. Each firing re-arms the next one.
+     */
+    static void scheduleWatchdog(Context context) {
+        try {
+            AlarmManager am = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
+            if (am == null) {
+                return;
+            }
+            if (Build.VERSION.SDK_INT >= 31 && !am.canScheduleExactAlarms()) {
+                return;
+            }
+            am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP,
+                    System.currentTimeMillis() + WATCHDOG_MS, watchdogPi(context));
+        } catch (Exception e) {
+            // Watchdog is best-effort; the FGS itself is the primary path.
+        }
+    }
+
+    static void cancelWatchdog(Context context) {
+        try {
+            AlarmManager am = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
+            if (am != null) {
+                am.cancel(watchdogPi(context));
+            }
+        } catch (Exception e) {
+            // ignore
+        }
+    }
+
+    private static PendingIntent watchdogPi(Context context) {
+        Intent i = new Intent(context, BootReceiver.class);
+        i.setAction(ACTION_START);
+        return PendingIntent.getBroadcast(context, 4, i,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+    }
 
     @Override
     public void onReceive(Context context, Intent intent) {
@@ -33,6 +72,7 @@ public class BootReceiver extends BroadcastReceiver {
                 startKeeper(context);
             }
         } else if (ACTION_START.equals(action)) {
+            scheduleWatchdog(context);
             startKeeper(context);
         }
     }

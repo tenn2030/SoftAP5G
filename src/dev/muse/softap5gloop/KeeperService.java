@@ -10,6 +10,7 @@ import android.content.SharedPreferences;
 import android.content.pm.ServiceInfo;
 import android.os.Build;
 import android.os.IBinder;
+import android.os.PowerManager;
 
 import java.io.BufferedWriter;
 import java.io.OutputStreamWriter;
@@ -43,6 +44,7 @@ public class KeeperService extends Service {
     private Process suProc;
     private BufferedWriter suIn;
     private SharedPreferences prefs;
+    private PowerManager.WakeLock wakeLock;
 
     @Override
     public IBinder onBind(Intent intent) {
@@ -60,6 +62,15 @@ public class KeeperService extends Service {
         }
         running = true;
         startForegroundCompat(buildNotification());
+        // ColorOS freezes background apps aggressively; hold a partial wake
+        // lock and keep a watchdog alarm armed so a killed keeper revives.
+        PowerManager pm = (PowerManager) getSystemService(POWER_SERVICE);
+        if (pm != null) {
+            wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "SoftAP5G:keeper");
+            wakeLock.setReferenceCounted(false);
+            wakeLock.acquire();
+        }
+        BootReceiver.scheduleWatchdog(this);
     }
 
     @Override
@@ -67,11 +78,13 @@ public class KeeperService extends Service {
         if (intent != null && ACTION_STOP.equals(intent.getAction())) {
             prefs.edit().putBoolean("loop_desired", false).commit();
             stopRequested = true;
+            BootReceiver.cancelWatchdog(this);
             closeShell();
             stopForeground(true);
             stopSelf();
             return START_NOT_STICKY;
         }
+        BootReceiver.scheduleWatchdog(this);
         if (worker == null || !worker.isAlive()) {
             stopRequested = false;
             worker = new Thread(new Runnable() {
@@ -89,6 +102,9 @@ public class KeeperService extends Service {
     public void onDestroy() {
         stopRequested = true;
         closeShell();
+        if (wakeLock != null && wakeLock.isHeld()) {
+            wakeLock.release();
+        }
         running = false;
         rootOk = false;
         super.onDestroy();
@@ -142,7 +158,12 @@ public class KeeperService extends Service {
                 + "for p in $(pgrep -f softap5g_loop); do kill -9 $p 2>/dev/null; done\n"
                 + "rm -f /data/local/tmp/softap5g_loop.pid\n"
                 + "pm grant dev.muse.softap5gloop android.permission.POST_NOTIFICATIONS\n"
-                + "cmd appops set dev.muse.softap5gloop SCHEDULE_EXACT_ALARM allow\n");
+                + "cmd appops set dev.muse.softap5gloop SCHEDULE_EXACT_ALARM allow\n"
+                // Exempt ourselves from battery optimization / background
+                // restrictions so ColorOS does not freeze the keeper.
+                + "dumpsys deviceidle whitelist +dev.muse.softap5gloop\n"
+                + "cmd appops set dev.muse.softap5gloop RUN_IN_BACKGROUND allow\n"
+                + "cmd appops set dev.muse.softap5gloop RUN_ANY_IN_BACKGROUND allow\n");
     }
 
     private boolean ensureShell() {
