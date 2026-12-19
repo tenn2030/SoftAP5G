@@ -143,6 +143,7 @@ public class MainActivity extends Activity {
         w.setBackgroundDrawable(new ColorDrawable(cSurface));
         buildUi();
         runSu(PROBE_CMD, false);
+        Updater.autoCheck(this);
     }
 
     @Override

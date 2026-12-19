@@ -218,7 +218,7 @@ public class SettingsActivity extends Activity {
         about.setPadding(dp(16), dp(16), dp(16), dp(16));
         about.setBackground(rounded(cCard, 0, 16));
         TextView appName = new TextView(this);
-        appName.setText("SoftAP 5G  v1.0");
+        appName.setText("SoftAP 5G  v" + Updater.currentVersion(this));
         appName.setTextSize(16);
         appName.setTypeface(Typeface.DEFAULT_BOLD);
         appName.setTextColor(cText);
@@ -283,6 +283,23 @@ public class SettingsActivity extends Activity {
         ghP.setMargins(dp(8), 0, 0, 0);
         linkRow.addView(ghBtn, ghP);
         about.addView(linkRow);
+        Button updateBtn = new Button(this);
+        updateBtn.setText(s("アップデートを確認", "Check for updates"));
+        updateBtn.setTextSize(14);
+        updateBtn.setAllCaps(false);
+        updateBtn.setTextColor(cOnPrimary);
+        updateBtn.setBackground(rounded(cPrimary, 0, 22));
+        updateBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                haptic(v);
+                Updater.check(SettingsActivity.this, true);
+            }
+        });
+        LinearLayout.LayoutParams updateP = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, dp(48));
+        updateP.setMargins(0, dp(14), 0, 0);
+        about.addView(updateBtn, updateP);
         root.addView(about);
 
         ScrollView scroll = new ScrollView(this);

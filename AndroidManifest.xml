@@ -13,6 +13,8 @@
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <application
         android:label="SoftAP 5G"
@@ -47,6 +49,11 @@
                 <action android:name="dev.muse.softap5gloop.START_KEEPER" />
             </intent-filter>
         </receiver>
+        <provider
+            android:name=".ApkProvider"
+            android:authorities="dev.muse.softap5gloop.apk"
+            android:exported="false"
+            android:grantUriPermissions="true" />
         <meta-data android:name="xposedmodule" android:value="true" />
         <meta-data android:name="xposeddescription" android:value="Disables OPPO SoftAP region gate (5GHz hotspot) + keeper loop launcher" />
         <meta-data android:name="xposedminversion" android:value="82" />
